@@ -1,0 +1,110 @@
+[build-system]
+build-backend = "hatchling.build"
+requires = [
+  "hatchling",
+]
+
+[project]
+name = "django-prune-uploads"
+description = "Prune and maintain file uploads"
+readme = "README.rst"
+license = { text = "MIT" }
+authors = [
+  { name = "Matthias Kestenholz", email = "mk@feinheit.ch" },
+]
+requires-python = ">=3.10"
+classifiers = [
+  "Environment :: Web Environment",
+  "Framework :: Django",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Operating System :: OS Independent",
+  "Programming Language :: Python",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Programming Language :: Python :: 3.15",
+  "Topic :: Internet :: WWW/HTTP :: Dynamic Content",
+  "Topic :: Software Development",
+  "Topic :: Software Development :: Libraries :: Application Frameworks",
+]
+dynamic = [
+  "version",
+]
+dependencies = [
+  "django>=4.2",
+]
+optional-dependencies.s3 = [
+  "boto3",
+]
+optional-dependencies.tests = [
+  "coverage",
+  "django-imagefield",
+]
+urls.Homepage = "https://github.com/matthiask/django-prune-uploads/"
+
+[tool.hatch]
+version.path = "prune_uploads/__init__.py"
+build.targets.wheel.packages = [
+  "prune_uploads",
+]
+
+[tool.ruff]
+fix = true
+show-fixes = true
+lint.extend-select = [
+  # flake8-bugbear
+  "B",
+  # flake8-comprehensions
+  "C4",
+  # mmcabe
+  "C90",
+  # flake8-django
+  "DJ",
+  "E",
+  # pyflakes, pycodestyle
+  "F",
+  # flake8-boolean-trap
+  "FBT",
+  # flake8-logging-format
+  "G",
+  # isort
+  "I",
+  # flake8-gettext
+  "INT",
+  # pep8-naming
+  "N",
+  # pygrep-hooks
+  "PGH",
+  # flake8-pie
+  "PIE",
+  # pylint
+  "PL",
+  # unused noqa
+  "RUF100",
+  # flake8-simplify
+  "SIM",
+  # flake8-tidy-imports
+  "TID",
+  # pyupgrade
+  "UP",
+  "W",
+  # flake8-2020
+  "YTT",
+]
+lint.extend-ignore = [
+  # Allow zip() without strict=
+  "B905",
+  # No line length errors
+  "E501",
+]
+lint.per-file-ignores."tests/*" = [
+  # Who cares about __str__ in the test suite
+  "DJ008",
+]
+lint.isort.combine-as-imports = true
+lint.isort.lines-after-imports = 2
+lint.mccabe.max-complexity = 15

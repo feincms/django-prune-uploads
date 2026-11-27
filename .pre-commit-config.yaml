@@ -4,30 +4,30 @@ repos:
     rev: v6.0.0
     hooks:
       - id: check-added-large-files
+      - id: check-builtin-literals
+      - id: check-executables-have-shebangs
       - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: detect-private-key
       - id: end-of-file-fixer
+      - id: mixed-line-ending
       - id: trailing-whitespace
-  - repo: https://github.com/asottile/pyupgrade
-    rev: v3.22.0
-    hooks:
-      - id: pyupgrade
-        args: [--py38-plus]
   - repo: https://github.com/adamchainz/django-upgrade
     rev: 1.33.0
     hooks:
       - id: django-upgrade
-        args: [--target-version, "3.2"]
-  - repo: https://github.com/pycqa/isort
-    rev: 10.0.0b3
+        args: [--target-version, "4.2"]
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: "v0.17.4"
     hooks:
-      - id: isort
-        args: [--profile=black, --combine-as]
-  - repo: https://github.com/psf/black-pre-commit-mirror
-    rev: 26.10.1
+      - id: ruff-check
+      - id: ruff-format
+  - repo: https://github.com/tox-dev/pyproject-fmt
+    rev: v2.30.6
     hooks:
-      - id: black
-  - repo: https://github.com/pycqa/flake8
-    rev: 7.5.0
+      - id: pyproject-fmt
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: 'v0.27'
     hooks:
-      - id: flake8
-        args: ["--ignore=E203,E501,W503"]
+      - id: validate-pyproject

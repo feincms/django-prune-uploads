@@ -4,6 +4,9 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
+- Requires Python 3.10 or later and Django 4.2 or later.
+- Switched to ``pyproject.toml`` and hatchling, and to ruff for linting.
+  ``prune_uploads.VERSION`` has been removed, use ``__version__``.
 - Fixed orphan detection and deletion to work correctly per storage backend when
   multiple storages are in use (files are now only deleted from storages where
   they are actually orphaned).

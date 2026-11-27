@@ -4,6 +4,9 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
+0.4 (2026-11-27)
+~~~~~~~~~~~~~~~~
+
 - Fixed listing S3 storages of django-storages: its ``connection`` is a boto3
   resource, the client is ``connection.meta.client``. S3 storages are now
   detected by their attributes instead of their class name.

@@ -4,7 +4,29 @@ Change log
 Next version
 ~~~~~~~~~~~~
 
-- Requires Python 3.10 or later and Django 4.2 or later.
+- Fixed listing S3 storages of django-storages: its ``connection`` is a boto3
+  resource, the client is ``connection.meta.client``. S3 storages are now
+  detected by their attributes instead of their class name.
+- Added ``--min-age-hours`` (default: 24): unreferenced files modified more
+  recently or of unknown age are kept and reported separately. **This changes
+  the default behavior**; use ``--min-age-hours=0`` for the old one.
+- Added ``--prefix`` to only consider files below the given prefixes.
+- Added ``--imagefield-processed`` to also check the processed images of
+  django-imagefield.
+- References are read through ``_base_manager`` instead of
+  ``_default_manager``, and only once per column (not again for proxy models
+  and multi-table inheritance children). References outside the listed files
+  (other prefixes, excluded directories) are no longer reported as missing,
+  blanked or deleted.
+- ``--delete-orphans`` refuses to run if the database references no file at
+  all, reports failing deletions and continues, and prints a summary also
+  after an interrupt. Names the storage would resolve to another file are
+  never deleted.
+- Storages which are neither S3 nor ``FileSystemStorage`` are listed using the
+  storage API instead of walking ``MEDIA_ROOT``.
+- Invalid field names for ``--blank-missing`` and ``--delete-invalid`` raise a
+  ``CommandError``.
+- Added a test suite. Requires Python 3.10 or later and Django 4.2 or later.
 - Switched to ``pyproject.toml`` and hatchling, and to ruff for linting.
   ``prune_uploads.VERSION`` has been removed, use ``__version__``.
 - Fixed orphan detection and deletion to work correctly per storage backend when

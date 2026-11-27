@@ -44,7 +44,7 @@ optional-dependencies.tests = [
   "coverage",
   "django-imagefield",
 ]
-urls.Homepage = "https://github.com/matthiask/django-prune-uploads/"
+urls.Homepage = "https://github.com/feincms/django-prune-uploads/"
 
 [tool.hatch]
 version.path = "prune_uploads/__init__.py"
